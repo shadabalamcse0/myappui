@@ -1,0 +1,39 @@
+/* Modal Overlay */
+.custom-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+  z-index: 1050;
+}
+
+/* Modal Box */
+.custom-modal {
+  background: #ffffff;
+  width: 100%;
+  max-width: 700px;
+  border-radius: 10px;
+  padding: 25px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+/* Invalid Input */
+input.ng-invalid.ng-touched,
+select.ng-invalid.ng-touched {
+  border-color: red;
+}
+
+/* Improve table spacing on small screens */
+@media (max-width: 768px) {
+  h3 {
+    font-size: 18px;
+  }
+
+  .custom-modal {
+    padding: 20px;
+  }
+}

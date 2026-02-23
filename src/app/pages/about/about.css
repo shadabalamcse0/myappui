@@ -1,0 +1,125 @@
+ /* ===== RESET ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+      line-height: 1.7;
+    }
+
+    /* ===== MAIN CONTAINER ===== */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 80px 20px;
+    }
+
+    /* ===== PAGE TITLE ===== */
+    h1 {
+      text-align: center;
+      font-size: 36px;
+      margin-bottom: 30px;
+      color: #0f172a;
+    }
+
+    /* ===== SECTION HEADINGS ===== */
+    h2 {
+      font-size: 24px;
+      margin-top: 40px;
+      margin-bottom: 15px;
+      color: #0f172a;
+      border-left: 4px solid #38bdf8;
+      padding-left: 10px;
+    }
+
+    /* ===== PARAGRAPHS ===== */
+    p {
+      font-size: 16px;
+      margin-bottom: 15px;
+      color: #334155;
+    }
+
+    /* ===== LISTS ===== */
+    ul {
+      margin-left: 20px;
+      margin-bottom: 20px;
+    }
+
+    ul li {
+      margin-bottom: 8px;
+      font-size: 15px;
+    }
+
+    /* ===== SECTION CARD STYLE ===== */
+    .section {
+      background: white;
+      padding: 25px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      margin-bottom: 25px;
+    }
+
+    /* ===================================== */
+    /* 📱 MOBILE (0px – 768px) */
+    /* ===================================== */
+    @media (max-width: 768px) {
+
+      .container {
+        padding: 60px 15px;
+      }
+
+      h1 {
+        font-size: 26px;
+      }
+
+      h2 {
+        font-size: 20px;
+      }
+
+      p,
+      ul li {
+        font-size: 14px;
+      }
+    }
+
+    /* ===================================== */
+    /* 💻 TABLET (769px – 1024px) */
+    /* ===================================== */
+    @media (max-width: 1024px) {
+
+      h1 {
+        font-size: 30px;
+      }
+
+      h2 {
+        font-size: 22px;
+      }
+    }
+
+    /* ===================================== */
+    /* 🖥 LARGE SCREEN (1400px+) */
+    /* ===================================== */
+    @media (min-width: 1400px) {
+
+      .container {
+        max-width: 1300px;
+      }
+
+      h1 {
+        font-size: 42px;
+      }
+
+      h2 {
+        font-size: 26px;
+      }
+
+      p,
+      ul li {
+        font-size: 17px;
+      }
+    }

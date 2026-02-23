@@ -1,0 +1,133 @@
+/* ===== HEADER BASE ===== */
+
+.app-header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: 64px;
+  background: #0f172a;
+  color: white;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.header-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  height: 100%;
+  padding: 0 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ===== LOGO ===== */
+
+.logo {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+/* ===== NAV DESKTOP ===== */
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.nav a {
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 14px;
+  padding: 4px 0;
+  transition: 0.3s ease;
+}
+
+.nav a:hover {
+  color: #38bdf8;
+}
+
+.nav a.active {
+  color: #38bdf8;
+  border-bottom: 2px solid #38bdf8;
+}
+
+/* ===== MENU ICON ===== */
+
+.menu-icon {
+  display: none;
+  color: white;
+}
+
+/* ===================================== */
+/* 📱 MOBILE (0px – 768px) */
+/* ===================================== */
+
+@media (max-width: 768px) {
+
+  .menu-icon {
+    display: block;
+  }
+
+  .nav {
+    position: absolute;
+    top: 64px;
+    right: 0;
+    width: 260px;
+    height: calc(100vh - 64px);
+
+    background: #0f172a;
+
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 25px;
+
+    gap: 15px;
+
+    transform: translateX(100%);
+    transition: transform 0.3s ease-in-out;
+  }
+
+  .nav.active {
+    transform: translateX(0);
+  }
+
+  .nav a {
+    width: 100%;
+    font-size: 15px;
+    padding: 8px 0;
+  }
+}
+
+/* ===================================== */
+/* 💻 TABLET (769px – 1024px) */
+/* ===================================== */
+
+@media (max-width: 1024px) {
+
+  .nav {
+    gap: 15px;
+  }
+
+  .nav a {
+    font-size: 13px;
+  }
+}
+
+/* ===================================== */
+/* 🖥 LARGE SCREEN (1400px+) */
+/* ===================================== */
+
+@media (min-width: 1400px) {
+
+  .nav a {
+    font-size: 15px;
+  }
+
+  .logo {
+    font-size: 22px;
+  }
+}

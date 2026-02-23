@@ -25,6 +25,7 @@
               }
             ],
             "styles": [
+              "src/custom-theme.scss",
               "src/styles.css"
             ]
           },
@@ -81,12 +82,17 @@
                 "input": "public"
               }
             ],
-            "styles": [
-              "src/styles.css"
-            ]
+           "styles": [
+            "node_modules/bootstrap/dist/css/bootstrap.min.css",
+            "src/custom-theme.scss",
+            "src/styles.css"
+          ]
           }
         }
       }
     }
+  },
+  "cli": {
+    "analytics": "182df44e-34d2-41d1-a24a-d3d11048245c"
   }
 }

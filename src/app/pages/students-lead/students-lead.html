@@ -1,0 +1,149 @@
+<div class="container-fluid py-4">
+
+  <!-- Header Section -->
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-3 gap-2">
+    <h3 class="mb-0 text-center text-md-start">Students Lead Management</h3>
+
+    <button class="btn btn-primary align-self-md-center"
+            (click)="openForm('add')">
+      Add Student
+    </button>
+  </div>
+
+  <!-- Responsive Table -->
+  <div class="table-responsive shadow-sm rounded">
+    <table class="table table-bordered table-hover align-middle text-center mb-0">
+      <thead class="table-dark">
+        <tr>
+          <th>Name</th>
+          <th>Phone</th>
+          <th>Email</th>
+          <th>College</th>
+          <th>Profession</th>
+          <th>Plan</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let lead of leads">
+          <td>{{ lead.firstName }} {{ lead.lastName }}</td>
+          <td>{{ lead.phoneNumber }}</td>
+          <td>{{ lead.email }}</td>
+          <td>{{ lead.collegeName }}</td>
+          <td>{{ getProfessionName(lead.professionId) }}</td>
+          <td>{{ getPlanName(lead.chossedPlan) }}</td>
+          <td>
+            <div class="d-flex flex-wrap justify-content-center gap-2">
+              <button class="btn btn-info btn-sm"
+                      (click)="openForm('view', lead)">
+                View
+              </button>
+
+              <button class="btn btn-warning btn-sm"
+                      (click)="openForm('edit', lead)">
+                Edit
+              </button>
+
+              <button class="btn btn-danger btn-sm"
+                      (click)="delete(lead.id!)">
+                Delete
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+
+<!-- MODAL FORM -->
+<div class="custom-overlay" *ngIf="showForm">
+  <div class="custom-modal shadow-lg">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h5 class="mb-0">
+        {{ viewMode ? 'View Lead' : editMode ? 'Edit Lead' : 'Add Lead' }}
+      </h5>
+
+      <button class="btn-close"
+              (click)="closeForm()">
+      </button>
+    </div>
+
+    <form [formGroup]="leadForm">
+
+      <div class="row g-3">
+
+        <div class="col-12 col-md-6">
+          <input class="form-control"
+                 formControlName="firstName"
+                 placeholder="First Name">
+        </div>
+
+        <div class="col-12 col-md-6">
+          <input class="form-control"
+                 formControlName="lastName"
+                 placeholder="Last Name">
+        </div>
+
+        <div class="col-12 col-md-6">
+          <input class="form-control"
+                 formControlName="email"
+                 placeholder="Email">
+        </div>
+
+        <div class="col-12 col-md-6">
+          <input class="form-control"
+                 formControlName="phoneNumber"
+                 placeholder="Phone">
+        </div>
+
+        <div class="col-12">
+          <input class="form-control"
+                 formControlName="collegeName"
+                 placeholder="College">
+        </div>
+
+        <div class="col-12 col-md-6">
+          <select class="form-select"
+                  formControlName="professionId">
+            <option value="">Select Profession</option>
+            <option *ngFor="let prof of professionTypes"
+                    [value]="prof.id">
+              {{ prof.name }}
+            </option>
+          </select>
+        </div>
+
+        <div class="col-12 col-md-6">
+          <select class="form-select"
+                  formControlName="chossedPlan">
+            <option value="">Select Plan</option>
+            <option *ngFor="let plan of planTypes"
+                    [value]="plan.id">
+              {{ plan.name }}
+            </option>
+          </select>
+        </div>
+
+      </div>
+
+    </form>
+
+    <div class="text-end mt-4">
+      <button class="btn btn-secondary me-2"
+              (click)="closeForm()">
+        Cancel
+      </button>
+
+      <button *ngIf="!viewMode"
+              class="btn btn-success"
+              (click)="save()">
+        {{ editMode ? 'Update' : 'Save' }}
+      </button>
+    </div>
+
+  </div>
+</div>

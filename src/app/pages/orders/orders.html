@@ -1,0 +1,163 @@
+<div class="container-fluid mt-4">
+
+  <!-- Header Section -->
+  <div class="row align-items-center mb-4">
+
+    <div class="col-12 col-md-6 mb-2 mb-md-0">
+      <h3 class="fw-bold mb-0">Orders Management</h3>
+    </div>
+
+    <div class="col-12 col-md-6 text-md-end">
+      <button class="btn btn-primary px-4"
+              (click)="openForm('add')">
+        + Add Order
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Responsive Table -->
+  <div class="table-responsive shadow-sm rounded">
+    <table class="table table-bordered table-hover align-middle text-center mb-0">
+
+      <thead class="table-dark">
+        <tr>
+          <th>Student Lead Id</th>
+          <th>Payment Status</th>
+          <th>Transaction Id</th>
+          <th>Plan</th>
+          <th style="min-width:200px;">Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let order of orders">
+
+          <td>{{ order.studentLeadId }}</td>
+          <td>{{ order.paymentStatus }}</td>
+          <td>{{ order.transactionId }}</td>
+          <td>{{ getPlanName(order.choosedPlan) }}</td>
+
+          <td>
+            <div class="d-flex flex-wrap justify-content-center gap-2">
+
+              <!-- VIEW -->
+              <button class="btn btn-info text-white btn-sm px-3"
+                      (click)="openForm('view', order)">
+                View
+              </button>
+
+              <!-- EDIT -->
+              <button class="btn btn-warning text-dark btn-sm px-3"
+                      (click)="openForm('edit', order)">
+                Edit
+              </button>
+
+              <!-- DELETE -->
+              <button class="btn btn-danger btn-sm px-3"
+                      (click)="delete(order.id!)">
+                Delete
+              </button>
+
+            </div>
+          </td>
+
+        </tr>
+      </tbody>
+
+    </table>
+  </div>
+
+</div>
+
+<!-- ========================= -->
+<!-- ORDER FORM MODAL -->
+<!-- ========================= -->
+
+<div *ngIf="showForm" class="form-overlay">
+
+  <div class="form-container">
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h4 class="fw-semibold mb-0">
+        {{ viewMode ? 'View Order' : editMode ? 'Edit Order' : 'Add Order' }}
+      </h4>
+
+      <button type="button"
+              class="btn-close"
+              (click)="closeForm()">
+      </button>
+    </div>
+
+    <!-- Form -->
+    <form [formGroup]="orderForm">
+
+      <div class="row">
+
+        <div class="col-12 col-md-6 mb-3">
+          <label class="form-label fw-semibold">Student Lead Id</label>
+          <input type="text"
+                 class="form-control"
+                 formControlName="studentLeadId"
+                 placeholder="Enter Student Lead Id"
+                 [readonly]="viewMode">
+        </div>
+
+        <div class="col-12 col-md-6 mb-3">
+          <label class="form-label fw-semibold">Payment Status</label>
+          <input type="text"
+                 class="form-control"
+                 formControlName="paymentStatus"
+                 placeholder="Enter Payment Status"
+                 [readonly]="viewMode">
+        </div>
+
+        <div class="col-12 col-md-6 mb-3">
+          <label class="form-label fw-semibold">Transaction Id</label>
+          <input type="text"
+                 class="form-control"
+                 formControlName="transactionId"
+                 placeholder="Enter Transaction Id"
+                 [readonly]="viewMode">
+        </div>
+
+        <div class="col-12 col-md-6 mb-3">
+          <label class="form-label fw-semibold">Plan</label>
+          <select class="form-select"
+                  formControlName="choosedPlan"
+                  [disabled]="viewMode">
+
+            <option value="">Select Plan</option>
+
+            <option *ngFor="let plan of planTypes"
+                    [value]="plan.id">
+              {{ plan.name }}
+            </option>
+
+          </select>
+        </div>
+
+      </div>
+
+    </form>
+
+    <!-- Footer -->
+    <div class="text-end mt-4">
+
+      <button class="btn btn-secondary px-4 me-2"
+              (click)="closeForm()">
+        Cancel
+      </button>
+
+      <button *ngIf="!viewMode"
+              class="btn btn-success px-4"
+              (click)="save()">
+        {{ editMode ? 'Update' : 'Save' }}
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

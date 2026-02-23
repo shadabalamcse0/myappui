@@ -1,0 +1,35 @@
+<header class="app-header">
+
+  <div class="header-container">
+
+    <div class="logo">
+      MyApp
+    </div>
+
+    <!-- Mobile Menu Button -->
+    <button
+      mat-icon-button
+      class="menu-icon"
+      (click)="toggleMenu()">
+      <mat-icon>
+        {{ isMenuOpen ? 'close' : 'menu' }}
+      </mat-icon>
+    </button>
+
+    <!-- Navigation -->
+    <nav class="nav" [class.active]="isMenuOpen">
+
+      <a routerLink="/home" routerLinkActive="active" (click)="closeMenu()">Home</a>
+      <a routerLink="/about" routerLinkActive="active" (click)="closeMenu()">About</a>
+      <a routerLink="/services" routerLinkActive="active" (click)="closeMenu()">Services</a>
+      <a routerLink="/contact" routerLinkActive="active" (click)="closeMenu()">Contact</a>
+      <a routerLink="/students-lead" routerLinkActive="active" (click)="closeMenu()">Students</a>
+      <a routerLink="/courses" routerLinkActive="active" (click)="closeMenu()">Courses</a>
+      <a routerLink="/orders" routerLinkActive="active" (click)="closeMenu()">Orders</a>
+      <a routerLink="/professions" routerLinkActive="active" (click)="closeMenu()">Professions</a>
+
+    </nav>
+
+  </div>
+
+</header>

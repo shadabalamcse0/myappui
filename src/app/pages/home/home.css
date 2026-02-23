@@ -1,0 +1,123 @@
+/* ===== RESET ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+      line-height: 1.6;
+    }
+
+    /* ===== CONTAINER ===== */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 80px 20px 80px 20px;
+    }
+
+    /* ===== HEADINGS ===== */
+    h1 {
+      font-size: 36px;
+      margin-bottom: 20px;
+      text-align: center;
+      color: #0f172a;
+    }
+
+    h2 {
+      font-size: 24px;
+      margin-top: 40px;
+      margin-bottom: 15px;
+      color: #0f172a;
+      border-left: 4px solid #38bdf8;
+      padding-left: 10px;
+    }
+
+    /* ===== PARAGRAPH ===== */
+    p {
+      font-size: 16px;
+      margin-bottom: 15px;
+      color: #334155;
+    }
+
+    /* ===== LIST ===== */
+    ul {
+      margin-left: 20px;
+      margin-bottom: 20px;
+    }
+
+    ul li {
+      margin-bottom: 8px;
+      font-size: 15px;
+    }
+
+    /* ===== CONTACT SECTION ===== */
+    .contact {
+      background-color: #e2e8f0;
+      padding: 20px;
+      border-radius: 8px;
+      margin-top: 15px;
+    }
+
+    /* ===================================== */
+    /* 📱 MOBILE (0px – 768px) */
+    /* ===================================== */
+    @media (max-width: 768px) {
+
+      .container {
+        padding: 60px 15px;
+      }
+
+      h1 {
+        font-size: 26px;
+      }
+
+      h2 {
+        font-size: 20px;
+      }
+
+      p,
+      ul li {
+        font-size: 14px;
+      }
+    }
+
+    /* ===================================== */
+    /* 💻 TABLET (769px – 1024px) */
+    /* ===================================== */
+    @media (max-width: 1024px) {
+
+      h1 {
+        font-size: 30px;
+      }
+
+      h2 {
+        font-size: 22px;
+      }
+    }
+
+    /* ===================================== */
+    /* 🖥 LARGE SCREEN (1400px+) */
+    /* ===================================== */
+    @media (min-width: 1400px) {
+
+      .container {
+        max-width: 1300px;
+      }
+
+      h1 {
+        font-size: 42px;
+      }
+
+      h2 {
+        font-size: 26px;
+      }
+
+      p,
+      ul li {
+        font-size: 17px;
+      }
+    }
